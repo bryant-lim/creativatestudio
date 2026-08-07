@@ -126,6 +126,35 @@ h1, h2, h3, h4 {
   .container {
     padding: 0 var(--container-padding-mobile);
   }
+
+  .crm-floating-badge {
+    top: auto !important;
+    bottom: 90px !important;
+    transform: none !important;
+    max-width: 145px !important;
+    padding: 8px 10px !important;
+    border-radius: 0 12px 12px 0 !important;
+  }
+
+  .crm-floating-badge span {
+    font-size: 0.72rem !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+  }
+
+  .crm-feature-grid,
+  .responsive-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .feature-text {
+    order: 1 !important;
+  }
+
+  .feature-photo {
+    order: 2 !important;
+  }
 }
 
 .client-logo:hover {

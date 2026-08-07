@@ -11,7 +11,8 @@ import {
   LifeBuoy,
   ArrowRight,
   ExternalLink,
-  MessageCircle
+  MessageCircle,
+  Sparkles
 } from "lucide-react";
 
 export default function Home() {
@@ -155,19 +156,6 @@ export default function Home() {
         background: 'radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%)'
       }}>
         <div className="container animate-slide">
-          <div style={{ 
-            display: 'inline-block', 
-            padding: '8px 16px', 
-            borderRadius: '100px', 
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid var(--glass-border)',
-            fontSize: '0.8rem',
-            fontWeight: 600,
-            marginBottom: '24px',
-            color: 'var(--accent-secondary)'
-          }}>
-            8+ YEARS OF DIGITAL EXCELLENCE
-          </div>
           <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', maxWidth: '900px', margin: '0 auto 24px' }}>
             Innovating Digital Growth for <span className="gradient-text">Malaysian SMEs</span>
           </h1>
@@ -306,7 +294,7 @@ export default function Home() {
               <h4 style={{ marginBottom: '20px' }}>Services</h4>
               <ul style={{ listStyle: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <li>Web Development</li>
-                <li>ERP Solutions</li>
+                <li><Link href="/crm" style={{ color: 'inherit', textDecoration: 'none' }}>ERP & CRM Solutions</Link></li>
                 <li>Mobile Apps</li>
                 <li>SEO & Marketing</li>
               </ul>
@@ -333,6 +321,39 @@ export default function Home() {
         </div>
       </footer>
       <Chatbot />
+
+      {/* Side Floating CRM Badge */}
+      <Link
+        href="/crm"
+        className="crm-floating-badge"
+        style={{
+          position: 'fixed',
+          left: '0',
+          top: '55%',
+          transform: 'translateY(-50%)',
+          zIndex: 90,
+          background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(236, 72, 153, 0.35))',
+          backdropFilter: 'blur(16px)',
+          WebkitBackdropFilter: 'blur(16px)',
+          border: '1px solid rgba(168, 85, 247, 0.45)',
+          borderLeft: 'none',
+          borderRadius: '0 14px 14px 0',
+          padding: '10px 14px',
+          color: '#ffffff',
+          textDecoration: 'none',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          boxShadow: '0 8px 25px rgba(168, 85, 247, 0.3)',
+          transition: 'all 0.3s ease',
+        }}
+      >
+        <Sparkles size={16} className="text-pink-400" />
+        <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+          Explore CRM with AI Automation
+        </span>
+        <ArrowRight size={14} />
+      </Link>
     </main>
   );
 }

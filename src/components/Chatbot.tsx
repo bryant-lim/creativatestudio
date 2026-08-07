@@ -64,15 +64,59 @@ export default function Chatbot() {
     }
   }, [messages, isOpen, hasStarted]);
 
+  // Inactivity & Page Hide Lead Capture References
+  const hasSentLeadRef = useRef(false);
+  const stateRef = useRef({ customerName, customerPhone, customerEmail, messages, hasStarted });
+
+  useEffect(() => {
+    stateRef.current = { customerName, customerPhone, customerEmail, messages, hasStarted };
+  }, [customerName, customerPhone, customerEmail, messages, hasStarted]);
+
+  // Listen for pagehide (tab close / leave page mid-chat)
+  useEffect(() => {
+    const handlePageHide = () => {
+      const { customerName, customerPhone, customerEmail, messages, hasStarted } = stateRef.current;
+      if (hasSentLeadRef.current) return;
+      if (!hasStarted || !customerName.trim() || !customerPhone.trim()) return;
+
+      const userHasMessaged = messages.some((m) => m.role === "user");
+      if (!userHasMessaged) return;
+
+      try {
+        const payload = JSON.stringify({
+          action: "lead",
+          leadInfo: {
+            name: customerName,
+            phone: customerPhone,
+            email: customerEmail,
+            message: "Customer left mid-chat (closed browser/tab).",
+          },
+          messages: messages,
+        });
+        const blob = new Blob([payload], { type: "application/json" });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("/api/chat", blob);
+          hasSentLeadRef.current = true;
+        }
+      } catch (err) {
+        console.error("Error sending beacon on pagehide:", err);
+      }
+    };
+
+    window.addEventListener("pagehide", handlePageHide);
+    return () => window.removeEventListener("pagehide", handlePageHide);
+  }, []);
+
   // Handle inactivity timeout triggers
   const handleInactivityTimeout = async () => {
     setIsSessionEnded(true);
     setSessionEndReason("inactivity");
     
-    // Only send summary if user had typed something
+    // Only send summary if user had typed something and lead hasn't been sent
     const userHasMessaged = messages.some((m) => m.role === "user");
-    if (!userHasMessaged) return;
+    if (!userHasMessaged || hasSentLeadRef.current) return;
 
+    hasSentLeadRef.current = true;
     try {
       await fetch("/api/chat", {
         method: "POST",
@@ -83,7 +127,7 @@ export default function Chatbot() {
             name: customerName,
             phone: customerPhone,
             email: customerEmail,
-            message: "Chat closed automatically due to 5 minutes of inactivity.",
+            message: "Chat closed automatically due to inactivity.",
           },
           messages: messages,
         }),
@@ -133,6 +177,7 @@ export default function Chatbot() {
   };
 
   const startNewChatSession = () => {
+    hasSentLeadRef.current = false;
     setMessages([]);
     setCustomerName("");
     setCustomerPhone("");
