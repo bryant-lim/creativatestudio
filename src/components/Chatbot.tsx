@@ -19,6 +19,7 @@ export default function Chatbot() {
   // Onboarding pre-chat states
   const [hasStarted, setHasStarted] = useState(false);
   const [customerName, setCustomerName] = useState("");
+  const [customerCompany, setCustomerCompany] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
 
@@ -28,6 +29,7 @@ export default function Chatbot() {
 
   // Temporary details state for inline verification
   const [tempName, setTempName] = useState("");
+  const [tempCompany, setTempCompany] = useState("");
   const [tempPhone, setTempPhone] = useState("");
   const [tempEmail, setTempEmail] = useState("");
 
@@ -45,6 +47,7 @@ export default function Chatbot() {
   // Lead capture form state
   const [showLeadForm, setShowLeadForm] = useState(false);
   const [leadName, setLeadName] = useState("");
+  const [leadCompany, setLeadCompany] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
   const [leadEmail, setLeadEmail] = useState("");
   const [leadMessage, setLeadMessage] = useState("");
@@ -66,16 +69,16 @@ export default function Chatbot() {
 
   // Inactivity & Page Hide Lead Capture References
   const hasSentLeadRef = useRef(false);
-  const stateRef = useRef({ customerName, customerPhone, customerEmail, messages, hasStarted });
+  const stateRef = useRef({ customerName, customerCompany, customerPhone, customerEmail, messages, hasStarted });
 
   useEffect(() => {
-    stateRef.current = { customerName, customerPhone, customerEmail, messages, hasStarted };
-  }, [customerName, customerPhone, customerEmail, messages, hasStarted]);
+    stateRef.current = { customerName, customerCompany, customerPhone, customerEmail, messages, hasStarted };
+  }, [customerName, customerCompany, customerPhone, customerEmail, messages, hasStarted]);
 
   // Listen for pagehide (tab close / leave page mid-chat)
   useEffect(() => {
     const handlePageHide = () => {
-      const { customerName, customerPhone, customerEmail, messages, hasStarted } = stateRef.current;
+      const { customerName, customerCompany, customerPhone, customerEmail, messages, hasStarted } = stateRef.current;
       if (hasSentLeadRef.current) return;
       if (!hasStarted || !customerName.trim() || !customerPhone.trim()) return;
 
@@ -87,6 +90,7 @@ export default function Chatbot() {
           action: "lead",
           leadInfo: {
             name: customerName,
+            company: customerCompany,
             phone: customerPhone,
             email: customerEmail,
             message: "Customer left mid-chat (closed browser/tab).",
@@ -125,6 +129,7 @@ export default function Chatbot() {
           action: "lead",
           leadInfo: {
             name: customerName,
+            company: customerCompany,
             phone: customerPhone,
             email: customerEmail,
             message: "Chat closed automatically due to inactivity.",
@@ -180,12 +185,14 @@ export default function Chatbot() {
     hasSentLeadRef.current = false;
     setMessages([]);
     setCustomerName("");
+    setCustomerCompany("");
     setCustomerPhone("");
     setCustomerEmail("");
     setHasStarted(false);
     setIsSessionEnded(false);
     setSessionEndReason(null);
     setShowLeadForm(false);
+    setLeadCompany("");
     setLeadSubmitted(false);
   };
 
@@ -231,6 +238,7 @@ export default function Chatbot() {
 
         if (data.isPreClosure) {
           setTempName(customerName);
+          setTempCompany(customerCompany);
           setTempPhone(customerPhone);
           setTempEmail(customerEmail);
         }
@@ -247,6 +255,7 @@ export default function Chatbot() {
                 action: "lead",
                 leadInfo: {
                   name: customerName,
+                  company: customerCompany,
                   phone: customerPhone,
                   email: customerEmail,
                   message: "Conversation completed successfully.",
@@ -293,6 +302,7 @@ export default function Chatbot() {
     }
 
     setCustomerName(tempName);
+    setCustomerCompany(tempCompany);
     setCustomerPhone(tempPhone);
     setCustomerEmail(tempEmail);
 
@@ -310,6 +320,7 @@ export default function Chatbot() {
           action: "lead",
           leadInfo: {
             name: tempName,
+            company: tempCompany,
             phone: tempPhone,
             email: tempEmail,
             message: "User verified and updated contact details.",
@@ -321,12 +332,13 @@ export default function Chatbot() {
       console.error("Error submitting verified lead:", err);
     }
 
-    const confirmationText = `My details are correct: Name: ${tempName}, Phone: ${tempPhone}${tempEmail ? `, Email: ${tempEmail}` : ""}.`;
+    const confirmationText = `My details are correct: Name: ${tempName}${tempCompany ? `, Company: ${tempCompany}` : ""}, Phone: ${tempPhone}${tempEmail ? `, Email: ${tempEmail}` : ""}.`;
     await handleSendMessage(null, confirmationText);
   };
 
   const handleOpenCallBackForm = () => {
     setLeadName(customerName);
+    setLeadCompany(customerCompany);
     setLeadPhone(customerPhone);
     setLeadEmail(customerEmail);
     setLeadMessage("");
@@ -355,6 +367,7 @@ export default function Chatbot() {
           action: "lead",
           leadInfo: {
             name: leadName,
+            company: leadCompany,
             phone: leadPhone,
             email: leadEmail,
             message: leadMessage || "Requested a callback from chatbot.",
@@ -366,6 +379,7 @@ export default function Chatbot() {
       if (response.ok) {
         setLeadSubmitted(true);
         setCustomerName(leadName);
+        setCustomerCompany(leadCompany);
         setCustomerPhone(leadPhone);
         setCustomerEmail(leadEmail);
       } else {
@@ -531,6 +545,25 @@ export default function Chatbot() {
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>Company Name (Optional)</label>
+                <input
+                  type="text"
+                  placeholder="Your Company Name"
+                  value={customerCompany}
+                  onChange={(e) => setCustomerCompany(e.target.value)}
+                  style={{
+                    padding: "12px 14px",
+                    background: "rgba(255, 255, 255, 0.05)",
+                    border: "1px solid var(--glass-border)",
+                    borderRadius: "12px",
+                    color: "white",
+                    fontSize: "0.85rem",
+                    outline: "none",
+                  }}
+                />
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                 <label style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>Phone *</label>
                 <input
                   type="text"
@@ -668,6 +701,25 @@ export default function Chatbot() {
                       placeholder=""
                       value={leadName}
                       onChange={(e) => setLeadName(e.target.value)}
+                      style={{
+                        padding: "10px 14px",
+                        background: "rgba(255, 255, 255, 0.05)",
+                        border: "1px solid var(--glass-border)",
+                        borderRadius: "12px",
+                        color: "white",
+                        fontSize: "0.85rem",
+                        outline: "none",
+                      }}
+                    />
+                  </div>
+
+                  <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                    <label style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>Company Name (Optional)</label>
+                    <input
+                      type="text"
+                      placeholder="Your Company Name"
+                      value={leadCompany}
+                      onChange={(e) => setLeadCompany(e.target.value)}
                       style={{
                         padding: "10px 14px",
                         background: "rgba(255, 255, 255, 0.05)",
@@ -852,6 +904,22 @@ export default function Chatbot() {
                                 type="text"
                                 value={tempName}
                                 onChange={(e) => setTempName(e.target.value)}
+                                style={{
+                                  padding: "6px 10px",
+                                  background: "rgba(0, 0, 0, 0.2)",
+                                  border: "1px solid var(--glass-border)",
+                                  borderRadius: "6px",
+                                  color: "white",
+                                  fontSize: "0.8rem",
+                                }}
+                              />
+                            </div>
+                            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                              <label style={{ fontSize: "0.65rem", color: "var(--text-secondary)" }}>Company Name (Optional)</label>
+                              <input
+                                type="text"
+                                value={tempCompany}
+                                onChange={(e) => setTempCompany(e.target.value)}
                                 style={{
                                   padding: "6px 10px",
                                   background: "rgba(0, 0, 0, 0.2)",

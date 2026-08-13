@@ -79,6 +79,40 @@ async function sendTelegramMessage(text: string) {
   }
 }
 
+async function syncLeadToCRM(
+  leadData: {
+    name: string;
+    email: string;
+    mobile_no?: string;
+    company_name?: string;
+    source?: string;
+    notes?: string;
+  },
+  origin?: string,
+  referer?: string
+) {
+  try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (origin) headers["Origin"] = origin;
+    if (referer) headers["Referer"] = referer;
+
+    const response = await fetch("https://crm.convect.tech/api/method/crm.api.web_chat.capture_web_lead", {
+      method: "POST",
+      headers,
+      body: JSON.stringify(leadData),
+    });
+
+    const data = await response.json();
+    console.log("CRM Lead Sync Response:", data);
+    return data;
+  } catch (error) {
+    console.error("Failed to sync lead to CRM:", error);
+    return null;
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -86,7 +120,7 @@ export async function POST(request: Request) {
 
     if (action === "lead") {
       const { leadInfo } = body;
-      const { name, phone, email, message } = leadInfo;
+      const { name, phone, email, company, message } = leadInfo;
 
       // Generate a chat summary using Groq
       let summary = "No chat history provided.";
@@ -123,6 +157,7 @@ Strict Rules:
       // Format Telegram message
       const telegramText = `<b>🚀 New Lead Captured!</b>\n\n` +
         `<b>Name:</b> ${name}\n` +
+        (company ? `<b>Company:</b> ${company}\n` : "") +
         `<b>Phone:</b> ${phone}\n` +
         `<b>Email:</b> ${email || "N/A"}\n` +
         `<b>User Message:</b> ${message || "N/A"}\n\n` +
@@ -131,6 +166,7 @@ Strict Rules:
       // Log summary to server console (Option 1)
       console.log("================= NEW LEAD =================");
       console.log(`Name: ${name}`);
+      if (company) console.log(`Company: ${company}`);
       console.log(`Phone: ${phone}`);
       console.log(`Email: ${email || "N/A"}`);
       console.log(`User Message: ${message}`);
@@ -139,6 +175,31 @@ Strict Rules:
 
       // Send to Telegram (Option 2)
       const telegramSent = await sendTelegramMessage(telegramText);
+
+      // Sync lead details to CRM
+      const isSystemMessage = !message || 
+        message === "Conversation completed successfully." || 
+        message === "User verified and updated contact details." || 
+        message === "Chat closed automatically due to inactivity." || 
+        message === "Customer left mid-chat (closed browser/tab).";
+
+      const notes = isSystemMessage ? summary : `Message: ${message}\n\nChat Summary:\n${summary}`;
+
+      // Email fallback is <phone>@no-email.my
+      const cleanedPhone = phone.replace(/\D/g, "");
+      const crmEmail = email && email.trim() ? email.trim() : `${cleanedPhone}@no-email.my`;
+
+      const origin = request.headers.get("origin") || undefined;
+      const referer = request.headers.get("referer") || undefined;
+
+      await syncLeadToCRM({
+        name,
+        email: crmEmail,
+        mobile_no: phone,
+        company_name: company || undefined,
+        source: "web_chat",
+        notes,
+      }, origin, referer);
 
       return NextResponse.json({ success: true, telegramSent });
     }
