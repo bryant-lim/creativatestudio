@@ -94,6 +94,7 @@ async function syncLeadToCRM(
   try {
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
+      "X-Web-Chat-Secret-Token": process.env.WEB_CHAT_SECRET_TOKEN || "convect-token-secret-696"
     };
     if (origin) headers["Origin"] = origin;
     if (referer) headers["Referer"] = referer;
@@ -197,7 +198,7 @@ Strict Rules:
         email: crmEmail,
         mobile_no: phone,
         company_name: company || undefined,
-        source: "web_chat",
+        source: "Web Chat",
         notes,
       }, origin, referer);
 
