@@ -94,7 +94,7 @@ async function syncLeadToCRM(
   try {
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
-      "X-Web-Chat-Secret-Token": process.env.WEB_CHAT_SECRET_TOKEN || "convect-token-secret-696"
+      "X-Web-Chat-Secret-Token": "convect-token-secret-696",
     };
     if (origin) headers["Origin"] = origin;
     if (referer) headers["Referer"] = referer;
@@ -146,7 +146,7 @@ Strict Rules:
                 content: chatHistoryText,
               },
             ],
-            model: "llama-3.1-8b-instant",
+            model: "openai/gpt-oss-20b",
             temperature: 0.3,
           });
           summary = summaryCompletion.choices[0]?.message?.content || "Could not generate summary.";
@@ -218,7 +218,7 @@ Strict Rules:
         },
         ...messages.map((m: ChatMessage) => ({ role: m.role, content: m.content })),
       ],
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-120b",
       temperature: 0.6,
     });
 
