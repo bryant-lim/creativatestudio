@@ -113,6 +113,7 @@ export default function CRMPage() {
             <a href="#addons" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Add-ons</a>
             <a href="#pricing" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Pricing</a>
             <a href="#faq" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>FAQ</a>
+            <Link href="/hosting" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Server Hosting</Link>
             <button 
               onClick={openWellyAI} 
               className="btn-primary" 

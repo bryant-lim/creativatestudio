@@ -134,6 +134,7 @@ export default function Home() {
           <div style={{ display: 'flex', gap: '30px', alignItems: 'center' }}>
             <Link href="#services" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Services</Link>
             <Link href="#portfolio" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Portfolio</Link>
+            <Link href="/hosting" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Server Hosting</Link>
             <button 
               onClick={() => {
                 if (typeof window !== "undefined") {
