@@ -122,21 +122,6 @@ export default function HostingPage() {
         background: 'radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%)'
       }}>
         <div className="container animate-slide">
-          <span style={{
-            display: 'inline-block',
-            background: 'rgba(139, 92, 246, 0.1)',
-            border: '1px solid rgba(139, 92, 246, 0.3)',
-            color: '#c084fc',
-            fontSize: '0.8rem',
-            fontWeight: 600,
-            padding: '6px 16px',
-            borderRadius: '50px',
-            marginBottom: '24px',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em'
-          }}>
-            Hostinger Official Partner
-          </span>
           <h1 style={{ fontSize: 'clamp(2.2rem, 6vw, 4.2rem)', maxWidth: '900px', margin: '0 auto 24px', lineHeight: '1.15' }}>
             High-Performance <span className="gradient-text">VPS & Cloud Hosting</span>
           </h1>
