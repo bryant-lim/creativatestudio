@@ -309,21 +309,6 @@ export default function Home() {
               
               {/* Hostinger Partner Promotion */}
               <div className="hostinger-promo-container">
-                <span style={{
-                  display: 'inline-block',
-                  background: 'linear-gradient(135deg, var(--accent-primary), #ec4899)',
-                  color: '#fff',
-                  fontSize: '0.65rem',
-                  fontWeight: 700,
-                  padding: '2px 8px',
-                  borderRadius: '20px',
-                  marginBottom: '8px',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
-                }}>
-                  Partner Offer
-                </span>
-                
                 <a 
                   href="https://www.hostinger.com?REFERRALCODE=9YCCREATI5V8" 
                   target="_blank" 
@@ -334,7 +319,7 @@ export default function Home() {
                     src="/hostinger-partner.svg" 
                     alt="Hostinger Partner" 
                     style={{ 
-                      width: '180px', 
+                      width: '130px', 
                       height: 'auto', 
                       display: 'block' 
                     }} 
@@ -345,7 +330,7 @@ export default function Home() {
                   fontSize: '0.75rem', 
                   marginTop: '8px', 
                   lineHeight: '1.4',
-                  maxWidth: '180px'
+                  maxWidth: '140px'
                 }}>
                   Save 20% for hosting & VPS on 12+ month plans.
                 </p>
