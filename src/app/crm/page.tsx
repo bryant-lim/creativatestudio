@@ -783,6 +783,50 @@ export default function CRMPage() {
                 Solaris Dutamas, 50480 Kuala Lumpur,<br />
                 Wilayah Persekutuan Kuala Lumpur
               </p>
+              
+              {/* Hostinger Partner Promotion */}
+              <div className="hostinger-promo-container">
+                <span style={{
+                  display: 'inline-block',
+                  background: 'linear-gradient(135deg, var(--accent-primary), #ec4899)',
+                  color: '#fff',
+                  fontSize: '0.65rem',
+                  fontWeight: 700,
+                  padding: '2px 8px',
+                  borderRadius: '20px',
+                  marginBottom: '8px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.05em'
+                }}>
+                  Partner Offer
+                </span>
+                
+                <a 
+                  href="https://www.hostinger.com?REFERRALCODE=9YCCREATI5V8" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hostinger-badge-link"
+                >
+                  <img 
+                    src="/hostinger-partner.svg" 
+                    alt="Hostinger Partner" 
+                    style={{ 
+                      width: '180px', 
+                      height: 'auto', 
+                      display: 'block' 
+                    }} 
+                  />
+                </a>
+                <p style={{ 
+                  color: 'var(--text-secondary)', 
+                  fontSize: '0.75rem', 
+                  marginTop: '8px', 
+                  lineHeight: '1.4',
+                  maxWidth: '180px'
+                }}>
+                  Save 20% for hosting & VPS on 12+ month plans.
+                </p>
+              </div>
             </div>
           </div>
           <div style={{ 

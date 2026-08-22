@@ -160,3 +160,50 @@ h1, h2, h3, h4 {
 .client-logo:hover {
   transform: scale(1.1);
 }
+
+/* Hostinger Partner Badge Styling */
+.hostinger-promo-container {
+  margin-top: 24px;
+}
+
+.hostinger-badge-link {
+  display: inline-block;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hostinger-badge-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+  opacity: 0.5;
+  animation: hostinger-pulse-glow 3s infinite alternate;
+  pointer-events: none;
+}
+
+.hostinger-badge-link:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(139, 92, 246, 0.3);
+}
+
+.hostinger-badge-link:hover::after {
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.8);
+  opacity: 1;
+}
+
+@keyframes hostinger-pulse-glow {
+  0% {
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.2);
+    opacity: 0.3;
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+    opacity: 0.7;
+  }
+}
+
