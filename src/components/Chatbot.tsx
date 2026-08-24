@@ -10,6 +10,28 @@ interface Message {
   showQuickReplies?: boolean;
 }
 
+interface CustomWindow extends Window {
+  fbq?: (type: string, eventName: string, parameters?: Record<string, unknown>) => void;
+}
+
+// Helper to safely track Facebook Pixel events
+const trackPixelEvent = (type: "track" | "trackCustom", eventName: string, parameters?: Record<string, unknown>) => {
+  if (typeof window !== "undefined") {
+    const customWindow = window as unknown as CustomWindow;
+    if (customWindow.fbq) {
+      try {
+        if (parameters) {
+          customWindow.fbq(type, eventName, parameters);
+        } else {
+          customWindow.fbq(type, eventName);
+        }
+      } catch (err) {
+        console.error("Facebook Pixel Event Tracking Error:", err);
+      }
+    }
+  }
+};
+
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -179,6 +201,10 @@ export default function Chatbot() {
       },
     ]);
     setHasStarted(true);
+    trackPixelEvent("track", "Contact");
+    trackPixelEvent("trackCustom", "WellyChatInitiated", {
+      company: customerCompany,
+    });
   };
 
   const startNewChatSession = () => {
@@ -246,6 +272,11 @@ export default function Chatbot() {
         if (data.isClosureComplete) {
           setIsSessionEnded(true);
           setSessionEndReason("completed");
+          trackPixelEvent("track", "Lead");
+          trackPixelEvent("trackCustom", "WellyChatCompleted", {
+            company: customerCompany,
+            completionType: "automatic_closure",
+          });
           // Automatically submit lead details for standard completion
           try {
             await fetch("/api/chat", {
@@ -382,6 +413,11 @@ export default function Chatbot() {
         setCustomerCompany(leadCompany);
         setCustomerPhone(leadPhone);
         setCustomerEmail(leadEmail);
+        trackPixelEvent("track", "Lead");
+        trackPixelEvent("trackCustom", "WellyChatCompleted", {
+          company: leadCompany,
+          completionType: "callback_form",
+        });
       } else {
         throw new Error("Failed to send lead details");
       }
