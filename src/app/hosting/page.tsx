@@ -109,7 +109,7 @@ export default function HostingPage() {
           <div className="glass-card" style={{ 
             maxWidth: '550px', 
             margin: '0 auto', 
-            padding: '30px', 
+            padding: 'clamp(20px, 4vw, 32px) clamp(16px, 4vw, 28px)', 
             borderRadius: '24px',
             border: '1px solid rgba(139, 92, 246, 0.25)',
             boxShadow: '0 8px 32px rgba(139, 92, 246, 0.1)',
@@ -125,7 +125,7 @@ export default function HostingPage() {
             <div style={{ 
               display: 'flex', 
               flexDirection: 'column', 
-              gap: '16px',
+              gap: '14px',
               alignItems: 'center'
             }}>
               {/* Copy Coupon Box */}
@@ -135,31 +135,33 @@ export default function HostingPage() {
                 background: '#121215',
                 border: '1px solid var(--glass-border)',
                 borderRadius: '50px',
-                padding: '8px 24px',
+                padding: '6px 10px 6px 16px',
                 width: '100%',
                 maxWidth: '340px',
-                justifyContent: 'space-between'
+                justifyContent: 'space-between',
+                gap: '8px'
               }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Coupon:</span>
-                <span style={{ fontSize: '1.1rem', fontWeight: 700, fontFamily: 'monospace', color: '#ffffff' }}>{couponCode}</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Coupon:</span>
+                <span style={{ fontSize: 'clamp(0.92rem, 3.2vw, 1.08rem)', fontWeight: 700, fontFamily: 'monospace', color: '#ffffff', letterSpacing: '0.02em' }}>{couponCode}</span>
                 <button 
                   onClick={handleCopy}
                   style={{
-                    background: 'none',
-                    border: 'none',
-                    color: copied ? '#34d399' : '#a1a1aa',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    borderRadius: '50px',
+                    color: copied ? '#34d399' : '#e4e4e7',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '6px',
-                    fontSize: '0.8rem',
+                    gap: '5px',
+                    fontSize: '0.78rem',
                     fontWeight: 600,
                     transition: 'all 0.2s ease',
-                    padding: '6px'
+                    padding: '5px 12px'
                   }}
                   title="Copy coupon code"
                 >
-                  {copied ? <Check size={16} /> : <Copy size={16} />}
+                  {copied ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copied ? "Copied!" : "Copy"}</span>
                 </button>
               </div>
@@ -171,17 +173,18 @@ export default function HostingPage() {
                 rel="noopener noreferrer"
                 className="btn-primary"
                 style={{ 
-                  display: 'flex', 
+                  display: 'inline-flex', 
                   alignItems: 'center', 
+                  justifyContent: 'center',
                   gap: '8px', 
                   textDecoration: 'none',
-                  padding: '14px 36px',
-                  borderRadius: '50px',
-                  fontWeight: 600,
-                  fontSize: '0.95rem'
+                  padding: '12px 24px',
+                  fontSize: 'clamp(0.85rem, 2.5vw, 0.95rem)',
+                  whiteSpace: 'nowrap',
+                  maxWidth: '100%'
                 }}
               >
-                Apply Coupon & Visit Hostinger <ExternalLink size={16} />
+                Apply Coupon & Visit Hostinger <ExternalLink size={15} />
               </a>
             </div>
           </div>
