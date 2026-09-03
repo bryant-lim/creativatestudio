@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Chatbot from "@/components/Chatbot";
+import Navbar from "@/components/Navbar";
 import { 
   Cpu, 
   Database, 
@@ -72,48 +73,17 @@ export default function HostingPage() {
     },
   ];
 
+  const hostingNavItems = [
+    { label: "Home", href: "/" },
+    { label: "CRM Platform", href: "/crm" },
+    { label: "VPS Features", href: "#features" },
+    { label: "Use Cases", href: "#use-cases" },
+  ];
+
   return (
     <main style={{ background: '#0a0a0c', minHeight: '100vh', color: '#ffffff' }}>
       {/* Navigation */}
-      <nav style={{ 
-        position: 'fixed', 
-        top: 0, 
-        width: '100%', 
-        zIndex: 100, 
-        padding: '24px 0',
-        background: 'rgba(10, 10, 12, 0.8)',
-        backdropFilter: 'blur(10px)',
-        borderBottom: '1px solid var(--glass-border)'
-      }}>
-        <div className="container nav-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center' }}>
-            <img 
-              src="/logo.png" 
-              alt="Creativate Studio" 
-              style={{ 
-                height: '60px', 
-                width: 'auto',
-                filter: 'brightness(1.1) drop-shadow(0 0 15px rgba(255,255,255,0.1))'
-              }} 
-            />
-          </Link>
-          <div style={{ display: 'flex', gap: '30px', alignItems: 'center' }}>
-            <Link href="/" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Home</Link>
-            <Link href="/crm" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>CRM Platform</Link>
-            <button 
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("welly-ai-open"));
-                }
-              }} 
-              className="btn-primary" 
-              style={{ padding: '8px 20px', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', border: 'none' }}
-            >
-              <MessageCircle size={16} /> <span className="mobile-hide">Talk to Us</span><span style={{ display: 'none' }} className="mobile-show">Talk</span>
-            </button>
-          </div>
-        </div>
-      </nav>
+      <Navbar items={hostingNavItems} />
 
       {/* Hero Section */}
       <section style={{ 
@@ -292,7 +262,7 @@ export default function HostingPage() {
       </section>
 
       {/* Hardware / Features Section */}
-      <section style={{ padding: 'var(--section-padding)' }}>
+      <section id="features" style={{ padding: 'var(--section-padding)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '60px' }}>
             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', marginBottom: '16px' }}>Enterprise-Grade Server Stack</h2>
@@ -329,7 +299,7 @@ export default function HostingPage() {
       </section>
 
       {/* VPS Use Cases Section */}
-      <section style={{ padding: 'var(--section-padding)', background: '#121215' }}>
+      <section id="use-cases" style={{ padding: 'var(--section-padding)', background: '#121215' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '60px' }}>
             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', marginBottom: '16px' }}>VPS Use Cases</h2>

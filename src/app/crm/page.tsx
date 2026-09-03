@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Chatbot from "@/components/Chatbot";
+import Navbar from "@/components/Navbar";
 import { 
   Layout, 
   MessageSquare, 
@@ -81,49 +82,19 @@ export default function CRMPage() {
     }
   ];
 
+  const crmNavItems = [
+    { label: "Use Case", href: "#use-case" },
+    { label: "Features", href: "#features" },
+    { label: "Add-ons", href: "#addons" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "FAQ", href: "#faq" },
+    { label: "Server Hosting", href: "/hosting" },
+  ];
+
   return (
     <div style={{ background: 'var(--bg-dark)', color: 'var(--text-primary)', minHeight: '100vh', overflowX: 'hidden' }}>
       {/* Navigation */}
-      <nav style={{ 
-        position: 'fixed', 
-        top: 0, 
-        left: 0, 
-        right: 0, 
-        zIndex: 100, 
-        background: 'rgba(10, 10, 15, 0.8)', 
-        backdropFilter: 'blur(12px)',
-        borderBottom: '1px solid var(--glass-border)',
-        padding: '20px 0'
-      }}>
-        <div className="container nav-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center' }}>
-            <img 
-              src="/logo.png" 
-              alt="Creativate Studio" 
-              style={{ 
-                height: '60px', 
-                width: 'auto',
-                filter: 'brightness(1.1) drop-shadow(0 0 15px rgba(255,255,255,0.1))'
-              }} 
-            />
-          </Link>
-          <div style={{ display: 'flex', gap: '30px', alignItems: 'center' }}>
-            <a href="#use-case" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Use Case</a>
-            <a href="#features" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Features</a>
-            <a href="#addons" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Add-ons</a>
-            <a href="#pricing" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Pricing</a>
-            <a href="#faq" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>FAQ</a>
-            <Link href="/hosting" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Server Hosting</Link>
-            <button 
-              onClick={openWellyAI} 
-              className="btn-primary" 
-              style={{ padding: '8px 20px', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', border: 'none' }}
-            >
-              <MessageSquare size={16} /> <span className="mobile-hide">Talk to Us</span><span style={{ display: 'none' }} className="mobile-show">Talk</span>
-            </button>
-          </div>
-        </div>
-      </nav>
+      <Navbar items={crmNavItems} />
 
       {/* Hero Section */}
       <section style={{ 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Chatbot from "@/components/Chatbot";
+import Navbar from "@/components/Navbar";
 import { 
   Code2, 
   Layout, 
@@ -109,46 +110,7 @@ export default function Home() {
       />
 
       {/* Navigation */}
-      <nav style={{ 
-        position: 'fixed', 
-        top: 0, 
-        width: '100%', 
-        zIndex: 100, 
-        padding: '24px 0',
-        background: 'rgba(10, 10, 12, 0.8)',
-        backdropFilter: 'blur(10px)',
-        borderBottom: '1px solid var(--glass-border)'
-      }}>
-        <div className="container nav-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center' }}>
-            <img 
-              src="/logo.png" 
-              alt="Creativate Studio" 
-              style={{ 
-                height: '60px', 
-                width: 'auto',
-                filter: 'brightness(1.1) drop-shadow(0 0 15px rgba(255,255,255,0.1))'
-              }} 
-            />
-          </Link>
-          <div style={{ display: 'flex', gap: '30px', alignItems: 'center' }}>
-            <Link href="#services" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Services</Link>
-            <Link href="#portfolio" className="mobile-hide" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Portfolio</Link>
-            <Link href="/hosting" style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>Server Hosting</Link>
-            <button 
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("welly-ai-open"));
-                }
-              }} 
-              className="btn-primary" 
-              style={{ padding: '8px 20px', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', border: 'none' }}
-            >
-              <MessageCircle size={16} /> <span className="mobile-hide">Talk to Us</span><span style={{ display: 'none' }} className="mobile-show">Talk</span>
-            </button>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Hero Section */}
       <section style={{ 
