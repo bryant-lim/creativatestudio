@@ -17,6 +17,7 @@ const defaultNavItems: NavItem[] = [
   { label: "Services", href: "#services" },
   { label: "Portfolio", href: "#portfolio" },
   { label: "CRM Platform", href: "/crm" },
+  { label: "SLOS", href: "/slos" },
   { label: "Server Hosting", href: "/hosting" },
 ];
 
