@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "./motion.css";
+import MotionEffects from "@/components/MotionEffects";
 import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://creativatestudio.my"),
-  title: "Creativate Studio | AI Chatbots, Web Development & CRM for SMEs",
-  description: "Malaysian digital agency specializing in bespoke web design, custom CRM & ERP software, mobile apps, AI chatbots & automation, and tech support for SMEs.",
+  title: "Creativate Studio | AI Chatbots, Web Development & Custom Software for SMEs",
+  description: "Malaysian digital agency specializing in bespoke web design, custom software, mobile apps, AI chatbots & automation, and tech support for SMEs.",
   keywords: [
     "AI Chatbots Malaysia",
     "AI Automation Agency Kuala Lumpur",
     "Web Design Malaysia",
     "Custom Software Development",
-    "Custom CRM Development",
     "Mobile App Development Malaysia",
     "Website Maintenance Services Malaysia",
     "System Support & Maintenance",
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
     canonical: "https://creativatestudio.my",
   },
   openGraph: {
-    title: "Creativate Studio | AI Chatbots, Web Development & CRM for SMEs",
-    description: "Malaysian digital agency specializing in bespoke web design, custom CRM & ERP software, mobile apps, AI chatbots & automation, and tech support for SMEs.",
+    title: "Creativate Studio | AI Chatbots, Web Development & Custom Software for SMEs",
+    description: "Malaysian digital agency specializing in bespoke web design, custom software, mobile apps, AI chatbots & automation, and tech support for SMEs.",
     url: "https://creativatestudio.my",
     siteName: "Creativate Studio",
     locale: "en_MY",
@@ -42,8 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Creativate Studio | AI Chatbots, Web Development & CRM for SMEs",
-    description: "Malaysian digital agency specializing in bespoke web design, custom CRM & ERP software, mobile apps, AI chatbots & automation, and tech support for SMEs.",
+    title: "Creativate Studio | AI Chatbots, Web Development & Custom Software for SMEs",
+    description: "Malaysian digital agency specializing in bespoke web design, custom software, mobile apps, AI chatbots & automation, and tech support for SMEs.",
     images: ["/logo.png"],
   },
   icons: {
@@ -64,6 +65,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         {children}
+        <MotionEffects />
         <Script id="fb-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)

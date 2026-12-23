@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Chatbot from "@/components/Chatbot";
 import Navbar from "@/components/Navbar";
+import BeadSculpture from "@/components/BeadSculpture";
 import { 
   HeartHandshake, 
   ShieldCheck, 
@@ -220,11 +221,12 @@ export default function SLOSPage() {
 
       {/* Slide 1: Hero Section */}
       <section id="overview" style={{ 
-        padding: '180px 0 90px', 
+        padding: '96px 0 90px', 
         textAlign: 'center',
         background: 'radial-gradient(circle at 50% 25%, rgba(6, 182, 212, 0.15) 0%, rgba(139, 92, 246, 0.1) 40%, transparent 70%)'
       }}>
         <div className="container animate-slide">
+          <BeadSculpture shape="heart" className="sculpture-page" />
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -708,7 +710,6 @@ export default function SLOSPage() {
               <h4 style={{ marginBottom: '20px' }}>Quick Links</h4>
               <ul style={{ listStyle: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <li><Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link></li>
-                <li><Link href="/crm" style={{ color: 'inherit', textDecoration: 'none' }}>CRM Platform</Link></li>
                 <li><Link href="/slos" style={{ color: 'inherit', textDecoration: 'none' }}>SLOS Care System</Link></li>
                 <li><Link href="/hosting" style={{ color: 'inherit', textDecoration: 'none' }}>Server Hosting</Link></li>
               </ul>

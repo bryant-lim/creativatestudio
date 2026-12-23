@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import BeadSculpture from "@/components/BeadSculpture";
 import Chatbot from "@/components/Chatbot";
 import Navbar from "@/components/Navbar";
+import type { ShapeName } from "@/lib/beads";
 import { 
   Code2, 
   Layout, 
@@ -11,44 +14,75 @@ import {
   Bot, 
   LifeBuoy,
   ArrowRight,
-  ExternalLink,
-  MessageCircle,
-  Sparkles
+  Pause,
+  Play,
+  type LucideIcon
 } from "lucide-react";
 
+const services: { title: string; shape: ShapeName; Icon: LucideIcon; description: string }[] = [
+  {
+    title: "Web Design & e-Commerce",
+    shape: "browser",
+    Icon: Layout,
+    description: "Bespoke, conversion-optimized storefronts and brand profiles that scale with your business.",
+  },
+  {
+    title: "Software Development",
+    shape: "code",
+    Icon: Code2,
+    description: "Custom software and automation workflows tailored to streamline your specific operations.",
+  },
+  {
+    title: "Mobile App Development",
+    shape: "phone",
+    Icon: Smartphone,
+    description: "High-performance iOS and Android applications built for speed and user engagement.",
+  },
+  {
+    title: "Digital Marketing",
+    shape: "chart",
+    Icon: BarChart3,
+    description: "Strategic Google and Facebook Ads combined with SEO to bring the right audience to you.",
+  },
+  {
+    title: "AI Chatbots & Automation",
+    shape: "bot",
+    Icon: Bot,
+    description: "Custom AI assistants and conversational agents trained on your business data to answer customer enquiries and capture leads 24/7.",
+  },
+  {
+    title: "Technical Support & Maintenance",
+    shape: "lifebuoy",
+    Icon: LifeBuoy,
+    description: "Dedicated technical assistance and regular maintenance for your digital platforms and systems, letting you focus entirely on growing your business.",
+  },
+];
+
+const SHAPE_SECONDS = 4.5;
+
 export default function Home() {
-  const services = [
-    {
-      title: "Web Design & e-Commerce",
-      description: "Bespoke, conversion-optimized storefronts and brand profiles that scale with your business.",
-      icon: <Layout className="w-8 h-8 text-cyan-400" />,
-    },
-    {
-      title: "Software Development",
-      description: "Custom CRM and automation workflows tailored to streamline your specific operations.",
-      icon: <Code2 className="w-8 h-8 text-purple-400" />,
-    },
-    {
-      title: "Mobile App Development",
-      description: "High-performance iOS and Android applications built for speed and user engagement.",
-      icon: <Smartphone className="w-8 h-8 text-blue-400" />,
-    },
-    {
-      title: "Digital Marketing",
-      description: "Strategic Google and Facebook Ads combined with SEO to bring the right audience to you.",
-      icon: <BarChart3 className="w-8 h-8 text-pink-400" />,
-    },
-    {
-      title: "AI Chatbots & Automation",
-      description: "Custom AI assistants and conversational agents trained on your business data to answer customer enquiries and capture leads 24/7.",
-      icon: <Bot className="w-8 h-8 text-indigo-400" />,
-    },
-    {
-      title: "Technical Support & Maintenance",
-      description: "Dedicated technical assistance and regular maintenance for your digital platforms and systems, letting you focus entirely on growing your business.",
-      icon: <LifeBuoy className="w-8 h-8 text-emerald-400" />,
-    },
-  ];
+  // null shows the logo; otherwise the index of the service being built in 3D.
+  const [active, setActive] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    if (!playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      setActive((i) => (i === null ? 0 : i === services.length - 1 ? null : i + 1));
+    }, SHAPE_SECONDS * 1000);
+    return () => clearInterval(timer);
+  }, [playing]);
+
+  const motionToggle = (
+    <button
+      type="button"
+      className="icon-btn motion-toggle"
+      onClick={() => setPlaying((p) => !p)}
+      aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+    >
+      {playing ? <Pause size={18} /> : <Play size={18} />}
+    </button>
+  );
 
   const clients = [
     { name: "Country Farm Organics", src: "/client-logo/Country-Farm-Organics-Logo.png" },
@@ -75,7 +109,7 @@ export default function Home() {
     "@id": "https://creativatestudio.my/#organization",
     "url": "https://creativatestudio.my",
     "telephone": "+60173565462",
-    "description": "Professional digital agency specializing in custom AI chatbots & automation, web development, custom CRM/ERP development, digital marketing, and tech support for Malaysian businesses.",
+    "description": "Professional digital agency specializing in custom AI chatbots & automation, web development, custom software development, digital marketing, and tech support for Malaysian businesses.",
     "areaServed": "MY",
     "sameAs": [
       "https://t.me/bryantlim"
@@ -113,38 +147,50 @@ export default function Home() {
       <Navbar />
 
       {/* Hero Section */}
-      <section style={{ 
-        padding: '180px 0 120px', 
-        textAlign: 'center',
-        background: 'radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%)'
-      }}>
-        <div className="container animate-slide">
-          <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', maxWidth: '900px', margin: '0 auto 24px' }}>
-            Innovating Digital Growth for <span className="gradient-text">Malaysian SMEs</span>
-          </h1>
-          <p style={{ 
-            fontSize: 'clamp(1rem, 2vw, 1.25rem)', 
-            color: 'var(--text-secondary)', 
-            maxWidth: '600px', 
-            margin: '0 auto 40px' 
-          }}>
-            We build high-performance websites, custom software, and digital strategies that transform how you do business.
-          </p>
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button 
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("welly-ai-open"));
-                }
-              }}
-              className="btn-primary" 
-              style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', border: 'none' }}
-            >
-              Start Your Project <ArrowRight size={18} />
-            </button>
-            <Link href="#portfolio" className="glass-card" style={{ padding: '16px 32px', borderRadius: '50px', fontSize: '1rem', fontWeight: 600 }}>
-              View Our Work
-            </Link>
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="animate-slide">
+            <h1>
+              Innovating Digital Growth for <span className="gradient-text">Malaysian SMEs</span>
+            </h1>
+            <p className="hero-lead">
+              We build high-performance websites, custom software, and digital strategies that transform how you do business.
+            </p>
+            <div className="hero-actions">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("welly-ai-open"))}
+                className="btn-primary"
+              >
+                Start Your Project <ArrowRight size={18} />
+              </button>
+              <Link href="#portfolio" className="glass-card">
+                View Our Work
+              </Link>
+            </div>
+          </div>
+
+          <div className="hero-stage">
+            <BeadSculpture shape={active === null ? "logo" : services[active].shape} />
+            <p className="shape-title">{active === null ? "Creativate Studio" : services[active].title}</p>
+            <div className="shape-picker" role="group" aria-label="Show a service in 3D">
+              {services.map(({ title, Icon }, i) => (
+                <button
+                  key={title}
+                  type="button"
+                  className="icon-btn"
+                  aria-label={title}
+                  aria-pressed={active === i}
+                  onClick={() => {
+                    setActive(i);
+                    setPlaying(false);
+                  }}
+                >
+                  <Icon size={20} />
+                </button>
+              ))}
+              {motionToggle}
+            </div>
           </div>
         </div>
       </section>
@@ -152,7 +198,7 @@ export default function Home() {
       {/* Services Section */}
       <section id="services" style={{ padding: 'var(--section-padding)' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }} className="animate-fade">
+          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
             <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', marginBottom: '16px' }}>Our Expertise</h2>
             <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}>
               From initial design to complex custom software, we provide end-to-end digital solutions.
@@ -164,7 +210,7 @@ export default function Home() {
             gap: '24px' 
           }}>
             {services.map((service, index) => (
-              <div key={index} className="glass-card animate-slide" style={{ display: 'flex', flexDirection: 'column', gap: '20px', animationDelay: `${index * 0.1}s` }}>
+              <div key={index} className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <div style={{ 
                   width: '60px', 
                   height: '60px', 
@@ -174,7 +220,7 @@ export default function Home() {
                   alignItems: 'center', 
                   justifyContent: 'center' 
                 }}>
-                  {service.icon}
+                  <service.Icon size={28} color="var(--accent-secondary)" />
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1.5rem', marginBottom: '12px' }}>{service.title}</h3>
@@ -193,39 +239,25 @@ export default function Home() {
             <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', marginBottom: '16px' }}>Trusted by Local Businesses</h2>
             <p style={{ color: 'var(--text-secondary)' }}>Delivering digital excellence for Malaysian SMEs.</p>
           </div>
-          <div style={{ 
-            display: 'flex', 
-            flexWrap: 'wrap', 
-            justifyContent: 'center', 
-            alignItems: 'center',
-            gap: '24px', 
-          }}>
-            {clients.map((client, index) => (
-              <div key={index} style={{ 
-                width: '160px', 
-                height: '90px', 
-                padding: '16px',
-                background: 'rgba(255, 255, 255, 0.95)',
-                borderRadius: '16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'all 0.3s ease',
-                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)'
-              }} className="client-logo-card">
-                <img 
-                  src={client.src} 
-                  alt={client.name} 
-                  style={{ 
-                    maxWidth: '100%', 
-                    maxHeight: '100%', 
-                    objectFit: 'contain' 
-                  }} 
-                />
-              </div>
-            ))}
+        </div>
+        <div className="logo-ring-stage">
+          <div className="logo-ring-tilt">
+            <ul
+              className={`logo-ring ${playing ? "" : "is-paused"}`}
+              style={{ "--n": clients.length } as React.CSSProperties}
+            >
+              {clients.map((client, index) => (
+                <li key={client.name} style={{ "--i": index } as React.CSSProperties}>
+                  <div className="logo-face">
+                    <img src={client.src} alt={client.name} />
+                  </div>
+                  <div className="logo-back" />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '16px' }}>{motionToggle}</div>
       </section>
 
       {/* Footer Section */}
@@ -257,7 +289,7 @@ export default function Home() {
               <h4 style={{ marginBottom: '20px' }}>Services</h4>
               <ul style={{ listStyle: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <li>Web Development</li>
-                <li><Link href="/crm" style={{ color: 'inherit', textDecoration: 'none' }}>ERP & CRM Solutions</Link></li>
+                <li>Custom Software</li>
                 <li>Mobile Apps</li>
                 <li>SEO & Marketing</li>
               </ul>
@@ -312,39 +344,6 @@ export default function Home() {
         </div>
       </footer>
       <Chatbot />
-
-      {/* Side Floating CRM Badge */}
-      <Link
-        href="/crm"
-        className="crm-floating-badge"
-        style={{
-          position: 'fixed',
-          left: '0',
-          top: '55%',
-          transform: 'translateY(-50%)',
-          zIndex: 90,
-          background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(236, 72, 153, 0.35))',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid rgba(168, 85, 247, 0.45)',
-          borderLeft: 'none',
-          borderRadius: '0 14px 14px 0',
-          padding: '10px 14px',
-          color: '#ffffff',
-          textDecoration: 'none',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          boxShadow: '0 8px 25px rgba(168, 85, 247, 0.3)',
-          transition: 'all 0.3s ease',
-        }}
-      >
-        <Sparkles size={16} className="text-pink-400" />
-        <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>
-          Explore CRM with AI Automation
-        </span>
-        <ArrowRight size={14} />
-      </Link>
     </main>
   );
 }

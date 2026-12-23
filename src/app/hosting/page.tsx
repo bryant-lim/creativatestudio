@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Chatbot from "@/components/Chatbot";
 import Navbar from "@/components/Navbar";
+import BeadSculpture from "@/components/BeadSculpture";
 import { 
   Cpu, 
   Database, 
@@ -75,7 +76,6 @@ export default function HostingPage() {
 
   const hostingNavItems = [
     { label: "Home", href: "/" },
-    { label: "CRM Platform", href: "/crm" },
     { label: "VPS Features", href: "#features" },
     { label: "Use Cases", href: "#use-cases" },
   ];
@@ -87,11 +87,12 @@ export default function HostingPage() {
 
       {/* Hero Section */}
       <section style={{ 
-        padding: '200px 0 100px', 
+        padding: '96px 0 100px', 
         textAlign: 'center',
         background: 'radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%)'
       }}>
         <div className="container animate-slide">
+          <BeadSculpture shape="server" className="sculpture-page" />
           <h1 style={{ fontSize: 'clamp(2.2rem, 6vw, 4.2rem)', maxWidth: '900px', margin: '0 auto 24px', lineHeight: '1.15' }}>
             High-Performance <span className="gradient-text">VPS & Cloud Hosting</span>
           </h1>
@@ -443,7 +444,7 @@ export default function HostingPage() {
               <h4 style={{ marginBottom: '20px' }}>Services</h4>
               <ul style={{ listStyle: 'none', color: 'var(--text-secondary)', fontSize: '0.9rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <li>Web Development</li>
-                <li><Link href="/crm" style={{ color: 'inherit', textDecoration: 'none' }}>ERP & CRM Solutions</Link></li>
+                <li>Custom Software</li>
                 <li>Mobile Apps</li>
                 <li>SEO & Marketing</li>
               </ul>
